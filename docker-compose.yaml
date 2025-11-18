@@ -2,11 +2,18 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    # external: true
+    # external: true  # comment this line if the network is already created... created using 'docker network create roboshop'
+volumes:
+  mongodb:
+  redis:
+  mysql:
+  rabbitmq: # docker volume create rqbbitmq
 services:
   mongodb:
     image: joindevops/mongodb:v1
     container_name: mongodb
+    volumes:
+    - mongodb:/data/db
   catalogue:
     image: joindevops/catalogue:v1
     container_name: catalogue
@@ -15,6 +22,8 @@ services:
   redis:
     image: redis:7.0
     container_name: redis
+    volumes:
+    - redis:/data
   user:
     image: joindevops/user:v1 
     container_name: user
@@ -30,6 +39,8 @@ services:
   mysql:
     image: joindevops/mysql:v1
     container_name: mysql
+    volumes:
+    - mysql:/var/lib/mysql
   shipping:
     image: joindevops/shipping:v1
     container_name: shipping
@@ -42,6 +53,8 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
+      volumes:
+      - rabbitmq:/var/lib/rabbitmq
   payment:
     image: joindevops/payment:v1
     container_name: payment
